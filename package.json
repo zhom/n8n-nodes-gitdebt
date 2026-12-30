@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-gitdebt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n nodes for gitdebt: read the star history and health of any public GitHub repository, and start a workflow at a star milestone",
   "license": "MIT",
   "homepage": "https://gitdebt.com/integrations/n8n",
