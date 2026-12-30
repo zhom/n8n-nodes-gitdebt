@@ -9,7 +9,11 @@
 
 In n8n, open **Settings > Community nodes > Install** and enter `n8n-nodes-gitdebt`. The [n8n guide](https://docs.n8n.io/integrations/community-nodes/installation/) has more ways.
 
-Tested with n8n 1.123 and 2.x.
+n8n 3 installs a node that n8n has not verified yet only when the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` is set.
+
+Tested with n8n 1.123 and 3.7.
+
+![An n8n workflow with every operation of the gitdebt node, the gitdebt Trigger, and an AI agent with gitdebt as its tool.](https://raw.githubusercontent.com/zhom/n8n-nodes-gitdebt/main/store/images/workflow.png)
 
 ## gitdebt node
 
