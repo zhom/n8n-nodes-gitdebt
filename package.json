@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-gitdebt",
+  "version": "1.0.0",
+  "description": "n8n nodes for gitdebt: read the star history and health of any public GitHub repository, and start a workflow at a star milestone",
+  "license": "MIT",
+  "homepage": "https://gitdebt.com/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "gitdebt",
+    "github",
+    "github-stars",
+    "star-history",
+    "repository-health"
+  ],
+  "author": {
+    "name": "gitdebt",
+    "email": "contact@gitdebt.com",
+    "url": "https://gitdebt.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/n8n-nodes-gitdebt.git"
+  },
+  "bugs": "https://github.com/zhom/n8n-nodes-gitdebt/issues",
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --test test/*.test.mts"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [],
+    "nodes": [
+      "dist/nodes/Gitdebt/Gitdebt.node.js",
+      "dist/nodes/GitdebtTrigger/GitdebtTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "@types/node": "^22.0.0",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

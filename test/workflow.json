@@ -1,0 +1,196 @@
+{
+  "id": "gitdebtTest",
+  "name": "gitdebt test",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "n0",
+      "name": "Start"
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getHealth",
+        "repository": "https://github.com/n8n-io/n8n"
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "n1",
+      "name": "Health"
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getStars",
+        "repository": "n8n-io/n8n",
+        "range": {
+          "from": "2026-12-01T00:00:00.000Z",
+          "to": "2026-12-07T00:00:00.000Z"
+        }
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "id": "n2",
+      "name": "Stars",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getReport",
+        "repository": "n8n-io/n8n"
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "n3",
+      "name": "Report",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getByPackage",
+        "system": "npm",
+        "packageName": "n8n-workflow"
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "id": "n4",
+      "name": "Package",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "leaderboard",
+        "operation": "getAll",
+        "metric": "velocity",
+        "window": 30,
+        "limit": 3,
+        "filters": {
+          "language": "TypeScript"
+        }
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "n5",
+      "name": "Board",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getHealth",
+        "repository": "zhom/doesnotexist99"
+      },
+      "type": "n8n-nodes-gitdebt.gitdebt",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "n6",
+      "name": "Missing",
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Health": {
+      "main": [
+        [
+          {
+            "node": "Stars",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stars": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Package": {
+      "main": [
+        [
+          {
+            "node": "Board",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Board": {
+      "main": [
+        [
+          {
+            "node": "Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5b1f7c0e-6a53-4c0b-9a5e-2f7f0c9a1d11"
+}

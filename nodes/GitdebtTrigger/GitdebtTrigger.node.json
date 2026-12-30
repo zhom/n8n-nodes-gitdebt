@@ -1,0 +1,9 @@
+{
+	"node": "n8n-nodes-gitdebt.gitdebtTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "Analytics"],
+	"resources": {
+		"primaryDocumentation": [{ "url": "https://gitdebt.com/integrations/n8n" }]
+	}
+}

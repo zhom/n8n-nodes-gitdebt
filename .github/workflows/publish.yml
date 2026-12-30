@@ -1,0 +1,34 @@
+# Publishes the package when its version is not on npm yet: raise the version in package.json and push.
+# npm trusts this workflow file (trusted publishing), so there is no token to renew. When the file gets
+# another name, change the trusted publisher of the package on npmjs.com too.
+name: Publish
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [package.json]
+concurrency: publish
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - id: version
+        run: |
+          spec=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          [ -n "$(npm view "$spec" version 2>/dev/null)" ] || echo "new=true" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.new
+        run: npm ci && npm test
+      # n8n's own release command runs its linter and build, then `npm publish`.
+      - if: steps.version.outputs.new
+        run: npm run release
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
