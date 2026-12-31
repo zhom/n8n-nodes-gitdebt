@@ -7,7 +7,10 @@ on:
   push:
     branches: [main]
     paths: [package.json]
-concurrency: publish
+concurrency:
+  # Each run waits for its turn. A newer push cancels no run on main.
+  group: publish
+  queue: max
 permissions:
   contents: read
   id-token: write
